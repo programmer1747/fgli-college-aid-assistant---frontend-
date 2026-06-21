@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aid & Scholarship Estimator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Left rail -->
+  <aside class="rail">
+    <div class="rail-brand">
+      <span class="rail-mark">FA</span>
+      <span class="rail-name">Aid&nbsp;Finder</span>
+    </div>
+    <ol class="rail-steps" id="railSteps">
+      <li class="rail-step is-active" data-step="1">
+        <span class="rail-step-num">01</span>
+        <span class="rail-step-label">Your info</span>
+      </li>
+      <li class="rail-step" data-step="2">
+        <span class="rail-step-num">02</span>
+        <span class="rail-step-label">Aid estimate</span>
+      </li>
+      <li class="rail-step" data-step="3">
+        <span class="rail-step-num">03</span>
+        <span class="rail-step-label">Scholarships</span>
+      </li>
+    </ol>
+    <p class="rail-disclaimer">
+      This tool gives a simplified, unofficial estimate. File the real FAFSA at
+      <a href="https://studentaid.gov" target="_blank" rel="noopener">studentaid.gov</a>.
+    </p>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <!-- STEP 1: FORM -->
+    <section class="screen is-active" id="screen-1" aria-labelledby="screen1Title">
+      <header class="screen-head">
+        <p class="eyebrow">Step 01</p>
+        <h1 id="screen1Title">Tell us about your household</h1>
+        <p class="screen-sub">We'll use this to estimate your Student Aid Index (SAI) and find scholarships that fit. Nothing here is saved or submitted to the federal government.</p>
+      </header>
+
+      <form id="aidForm" novalidate>
+
+        <fieldset class="fset">
+          <legend>Student status</legend>
+
+          <div class="field">
+            <label for="dependency">Dependency status</label>
+            <select id="dependency" name="dependency" required>
+              <option value="dependent">Dependent (most students under 24)</option>
+              <option value="independent">Independent</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="state">State of residence</label>
+            <select id="state" name="state" required></select>
+          </div>
+        </fieldset>
+
+        <fieldset class="fset" id="parentFields">
+          <legend>Parent / household finances</legend>
+
+          <div class="field">
+            <label for="parentAGI">Parent adjusted gross income (AGI), annual</label>
+            <div class="input-prefix">
+              <span>$</span>
+              <input type="number" id="parentAGI" name="parentAGI" min="0" step="100" placeholder="65,000" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="parentAssets">Parent assets <span class="hint">(savings, investments — not retirement accounts or primary home)</span></label>
+            <div class="input-prefix">
+              <span>$</span>
+              <input type="number" id="parentAssets" name="parentAssets" min="0" step="100" placeholder="5,000" required>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="householdSize">Household size</label>
+              <input type="number" id="householdSize" name="householdSize" min="1" max="12" value="3" required>
+            </div>
+            <div class="field">
+              <label for="numInCollege">Number in college</label>
+              <input type="number" id="numInCollege" name="numInCollege" min="1" max="6" value="1" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fset" id="studentFields">
+          <legend>Student finances</legend>
+
+          <div class="field">
+            <label for="studentIncome">Student income, annual</label>
+            <div class="input-prefix">
+              <span>$</span>
+              <input type="number" id="studentIncome" name="studentIncome" min="0" step="100" placeholder="3,000" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="studentAssets">Student assets <span class="hint">(savings, investments)</span></label>
+            <div class="input-prefix">
+              <span>$</span>
+              <input type="number" id="studentAssets" name="studentAssets" min="0" step="100" placeholder="500" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fset">
+          <legend>College & scholarship matching</legend>
+
+          <div class="field">
+            <label for="coa">Cost of attendance <span class="hint">(estimated annual cost of your target school)</span></label>
+            <div class="input-prefix">
+              <span>$</span>
+              <input type="number" id="coa" name="coa" min="0" step="500" placeholder="28,000" required>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="gpa">GPA <span class="hint">(4.0 scale)</span></label>
+              <input type="number" id="gpa" name="gpa" min="0" max="4" step="0.1" placeholder="3.5">
+            </div>
+            <div class="field">
+              <label for="major">Intended major / field</label>
+              <input type="text" id="major" name="major" placeholder="e.g. Nursing, Computer Science">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="identity">Background <span class="hint">(optional — helps surface targeted scholarships)</span></label>
+            <select id="identity" name="identity">
+              <option value="">Prefer not to say</option>
+              <option value="first-gen">First-generation college student</option>
+              <option value="low-income">Low-income household</option>
+              <option value="military">Military / veteran family</option>
+              <option value="rural">Rural community</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">See my estimate</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 2: ESTIMATE -->
+    <section class="screen" id="screen-2" aria-labelledby="screen2Title">
+      <header class="screen-head">
+        <p class="eyebrow">Step 02</p>
+        <h1 id="screen2Title">Your estimated aid</h1>
+        <p class="screen-sub">A simplified, unofficial projection — built for planning, not for submission.</p>
+      </header>
+
+      <div class="receipt" id="receipt" aria-live="polite">
+        <!-- populated by JS -->
+      </div>
+
+      <div class="form-actions form-actions-split">
+        <button type="button" class="btn btn-ghost" id="backToForm">Edit my info</button>
+        <button type="button" class="btn btn-primary" id="toScholarships">Find scholarships</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: SCHOLARSHIPS -->
+    <section class="screen" id="screen-3" aria-labelledby="screen3Title">
+      <header class="screen-head">
+        <p class="eyebrow">Step 03</p>
+        <h1 id="screen3Title">Scholarships that may fit</h1>
+        <p class="screen-sub">Matched against your major, background, and remaining financial need.</p>
+      </header>
+
+      <div class="scholarship-list" id="scholarshipList" aria-live="polite">
+        <!-- populated by JS -->
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" id="backToEstimate">Back to estimate</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
